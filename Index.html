@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Master Project - Zino</title>
+    <style>
+        /* SITE 1 CSS - FULL */
+        #site1 {
+            margin: 0; padding: 0; background-color: #000; display: flex;
+            justify-content: center; align-items: center; height: 100vh;
+            overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: fixed; width: 100%; top: 0; left: 0; z-index: 100;
+        }
+        .mobile-container {
+            width: 360px; height: 640px; background: #000; border-radius: 35px;
+            position: relative; border: 1px solid #1a1a1a; overflow: hidden;
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .stars {
+            position: absolute; width: 100%; height: 100%;
+            background: radial-gradient(circle, #fff 1px, transparent 1px);
+            background-size: 50px 50px; opacity: 0.1; animation: drift 20s linear infinite; z-index: 1;
+        }
+        @keyframes drift { from { transform: translateY(0); } to { transform: translateY(640px); } }
+        .header {
+            text-align: center; color: #ffb3d1; margin-top: 60px; font-size: 16px;
+            letter-spacing: 1px; text-shadow: 0 0 10px #ff3385; font-weight: bold; z-index: 2;
+        }
+        .heart-container {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 250px; height: 250px; display: flex; justify-content: center;
+            align-items: center; cursor: pointer; -webkit-tap-highlight-color: transparent; z-index: 2;
+        }
+        .heart-svg {
+            width: 160px; height: 160px; fill: #ff3385; filter: drop-shadow(0 0 20px #ff3385);
+            animation: heartbeat 1.3s infinite ease-in-out;
+        }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+        .text-simple {
+            position: absolute; color: #ffb3d1; font-size: 18px; font-weight: bold;
+            pointer-events: none; z-index: 100; text-shadow: 0 0 8px #ff3385;
+            animation: floatUpFade 2.5s ease-out forwards; background: rgba(255, 255, 255, 0.05);
+            padding: 8px 15px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(2px);
+        }
+        @keyframes floatUpFade { 0% { transform: translate(-50%, 0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(-50%, -120px); opacity: 0; } }
+        .footer-button { position: absolute; bottom: 50px; z-index: 3; }
+        .go-btn {
+            background-color: #ff3385; color: white; border: none; padding: 12px 40px;
+            border-radius: 25px; font-size: 18px; font-weight: bold; text-transform: uppercase;
+            cursor: pointer; box-shadow: 0 0 15px #ff3385, 0 0 5px white; transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none; display: inline-block;
+        }
+
+        /* SITE 2 CSS - FULL PERFORMANCE */
+        #site2 { display: none; margin: 0; background-color: #000; overflow: hidden; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 50; }
+        #site2 canvas { display: block; }
+
+        /* SITE 3 CSS - NO REDUCTION */
+        #site3 {
+            display: none; margin: 0; padding: 0; width: 100%; height: 100%;
+            background-color: #000; justify-content: center; align-items: center;
+            overflow: hidden; font-family: 'Arial', sans-serif; position: fixed; top: 0; left: 0; z-index: 150;
+        }
+        #fireworksCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+        .card {
+            position: relative; z-index: 10; width: 320px; padding: 25px;
+            background: rgba(10, 10, 10, 0.9); border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center; color: white; box-shadow: 0 0 30px rgba(255, 20, 147, 0.15);
+        }
+        .image-box { background: #000; border-radius: 20px; margin-top: 15px; position: relative; line-height: 0; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); }
+        .image-box img { width: 100%; height: auto; border-radius: 15px; display: block; }
+        #site3 h2 { font-size: 22px; margin: 0; font-weight: bold; }
+        #site3 p { font-size: 14px; margin: 15px 0; line-height: 1.5; color: #eee; }
+        .caption { font-size: 12px; margin-top: 8px; opacity: 0.9; display: block; line-height: 1.4; color: #ffb7c5; }
+    </style>
+</head>
+<body>
+
+<div id="site1">
+    <div class="mobile-container">
+        <div class="stars"></div>
+        <div class="header">Happy marriage najoumti 💕</div>
+        <div class="heart-container" onclick="spawnText(event)">
+            <svg class="heart-svg" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+        </div>
+        <div class="footer-button">
+            <button class="go-btn" onclick="startSecondSite()">Let's go</button>
+        </div>
+    </div>
+</div>
+
+<div id="site2"></div>
+
+<div id="site3">
+    <canvas id="fireworksCanvas"></canvas>
+    <div class="card">
+        <h2>Najemi et Amir ❤️</h2>
+        <p>félicitations à ma chère sœur ! Je te souhaite une vie remplie de bonheur et de joie. Que Dieu t'accorde un bonheur et une joie durables Je vous souhaite, à toi et à ton époux un bonheur éternel.✨💖</p>
+        <div class="image-box">
+            <img src="https://i.ibb.co/zHSbYWzD/1000056745.jpg" alt="Photo">
+        </div>
+        <span class="caption">love you♥️</span>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+<script>
+    /* SITE 1 JS */
+    const phrases = ["love you", "najoumti", "in7ibikkkk"];
+    function spawnText(e) {
+        const textElement = document.createElement('div');
+        textElement.className = 'text-simple';
+        textElement.innerText = phrases[Math.floor(Math.random() * phrases.length)];
+        const randomX = (Math.random() - 0.5) * 140;
+        const randomY = (Math.random() - 0.5) * 80;
+        textElement.style.left = `calc(50% + ${randomX}px)`;
+        textElement.style.top = `calc(50% + ${randomY}px)`;
+        document.querySelector('.mobile-container').appendChild(textElement);
+        setTimeout(() => { textElement.remove(); }, 2500);
+    }
+
+    function startSecondSite() {
+        document.getElementById('site1').style.display = 'none';
+        document.getElementById('site2').style.display = 'block';
+        initSite2();
+    }
+
+    /* SITE 2 JS - ALL PARTICLES & LOGIC */
+    function initSite2() {
+        let scene, camera, renderer, controls;
+        let snowParticles, snowGeometry;
+        let movingImages = [];
+        let roundedAlphaMap, snowTexture, textureLoader;
+        let currentIndex = 0;
+        let phase = 1; 
+        let heartParticles, heartProgress = 0;
+        let heartEndTime = 0;
+        const pCountHeart = 6000;
+
+        const particleCount = 150000; // THE FULL 150K
+        const imageSpeed = 0.25; 
+        const spacing = 8;       
+        const simultaneousCount = 60; 
+
+        const baseUrls = ["https://i.ibb.co/RmVb09b/img.jpg", "https://i.ibb.co/8DHNcPZj/img.jpg", "https://i.ibb.co/XxyZrtn9/img.jpg", "https://i.ibb.co/zh6zNxnJ/img.jpg", "https://i.ibb.co/dsLR5BxG/img.jpg", "https://i.ibb.co/4bdWRm3/img.jpg", "https://i.ibb.co/KcGNbq1r/img.jpg", "https://i.ibb.co/VY1P6mZt/img.jpg", "https://i.ibb.co/kVJz16cD/img.jpg", "https://i.ibb.co/TBdQ42kd/img.jpg", "https://i.ibb.co/r2xf9Cr6/img.jpg", "https://i.ibb.co/FLRc3hqQ/img.jpg", "https://i.ibb.co/zH6F8GKC/img.jpg", "https://i.ibb.co/6RWprcKg/img.jpg", "https://i.ibb.co/ns46X0T6/img.jpg", "https://i.ibb.co/pj8tkQBS/img.jpg", "https://i.ibb.co/xqqMBBcm/img.jpg", "https://i.ibb.co/fd2VJXKw/img.jpg", "https://i.ibb.co/8nnqvN9m/img.jpg", "https://i.ibb.co/BKYS0SPG/img.jpg", "https://i.ibb.co/GvPZWSDh/img.jpg", "https://i.ibb.co/zWkFt5FT/img.jpg", "https://i.ibb.co/kstzBzc3/img.jpg", "https://i.ibb.co/WpgCy75Y/img.jpg", "https://i.ibb.co/Q7vGXp1f/img.jpg", "https://i.ibb.co/BKwskZ5y/img.jpg", "https://i.ibb.co/cSDhQtc6/img.jpg", "https://i.ibb.co/FLcV0NVt/img.jpg", "https://i.ibb.co/XrH7jsTT/img.jpg", "https://i.ibb.co/F46Nkxvm/img.jpg", "https://i.ibb.co/nMSWFQ08/img.jpg", "https://i.ibb.co/XrCwrJJV/img.jpg", "https://i.ibb.co/TM4GTGbP/img.jpg", "https://i.ibb.co/qMFNf0SL/img.jpg", "https://i.ibb.co/5gPqHNHK/img.jpg", "https://i.ibb.co/MD5SWyK1/img.jpg", "https://i.ibb.co/5WG6yJZh/img.jpg", "https://i.ibb.co/nNQqf2LY/img.jpg", "https://i.ibb.co/Kz28mpvG/img.jpg", "https://i.ibb.co/KjfQZqc5/img.jpg", "https://i.ibb.co/mLsSFRJ/img.jpg", "https://i.ibb.co/1YpNHYCc/img.jpg", "https://i.ibb.co/SXcw95Bz/img.jpg", "https://i.ibb.co/8qKjyHK/img.jpg", "https://i.ibb.co/MyW1L7rN/img.jpg", "https://i.ibb.co/xKT5dsYW/img.jpg", "https://i.ibb.co/kVJkrwPm/img.jpg", "https://i.ibb.co/hJ3Fs2bC/img.jpg", "https://i.ibb.co/Tx90GtHP/img.jpg", "https://i.ibb.co/zVH0mZpQ/img.jpg", "https://i.ibb.co/39GKr0Vs/img.jpg", "https://i.ibb.co/ns0PQ4FW/img.jpg", "https://i.ibb.co/F4dRtvD9/img.jpg", "https://i.ibb.co/F4gkHdBG/img.jpg", "https://i.ibb.co/35zsh1t5/img.jpg", "https://i.ibb.co/JR6zfFkh/img.jpg", "https://i.ibb.co/5XXDtXY5/img.jpg", "https://i.ibb.co/LDcBtQvT/img.jpg", "https://i.ibb.co/C3dbVGMt/img.jpg", "https://i.ibb.co/mrQWcB3J/img.jpg", "https://i.ibb.co/Q38B5CMx/img.jpg", "https://i.ibb.co/67285RHW/img.jpg", "https://i.ibb.co/vCkzfpvT/img.jpg", "https://i.ibb.co/CKQvq402/img.jpg", "https://i.ibb.co/H5W32bs/img.jpg", "https://i.ibb.co/3yM3MxvF/img.jpg", "https://i.ibb.co/BVjM4scM/img.jpg", "https://i.ibb.co/ynZPNrRk/img.jpg", "https://i.ibb.co/chYvCWDg/img.jpg", "https://i.ibb.co/bjQztmzK/img.jpg", "https://i.ibb.co/dwkx62Z2/img.jpg", "https://i.ibb.co/jPnzycS4/img.jpg", "https://i.ibb.co/Kjx5tr1k/img.jpg", "https://i.ibb.co/4ZdbHGgs/img.jpg", "https://i.ibb.co/5x88L65r/img.jpg", "https://i.ibb.co/tpVBsyFC/img.jpg", "https://i.ibb.co/3YYyNMC9/img.jpg", "https://i.ibb.co/v0ZDyCz/img.jpg", "https://i.ibb.co/4Z4QTMFH/img.jpg", "https://i.ibb.co/dwWwv8h6/img.jpg", "https://i.ibb.co/6RSLmrW5/img.jpg", "https://i.ibb.co/MDCbzwgg/img.jpg", "https://i.ibb.co/JjdFPkkw/img.jpg", "https://i.ibb.co/hJtZRZpx/img.jpg", "https://i.ibb.co/zWtSV74S/img.jpg", "https://i.ibb.co/Wv1FYyKB/img.jpg", "https://i.ibb.co/WW57Mx5y/img.jpg", "https://i.ibb.co/hx1qhjzJ/img.jpg", "https://i.ibb.co/pvPnnLGN/img.jpg", "https://i.ibb.co/gZj35hBQ/img.jpg", "https://i.ibb.co/ZzgPjhd7/img.jpg", "https://i.ibb.co/JRJC232/img.jpg", "https://i.ibb.co/Vchq0bn0/img.jpg", "https://i.ibb.co/dwzb2HpP/img.jpg", "https://i.ibb.co/Cj2KCnq/img.jpg", "https://i.ibb.co/5XNYYfG8/img.jpg", "https://i.ibb.co/G3JxJMMb/img.jpg", "https://i.ibb.co/S7GYTZw3/img.jpg", "https://i.ibb.co/MDyYB4br/img.jpg", "https://i.ibb.co/QvK0mpY2/img.jpg", "https://i.ibb.co/7JJKYh3H/img.jpg", "https://i.ibb.co/zWYxN6Vf/img.jpg", "https://i.ibb.co/xSsKfS0d/img.jpg", "https://i.ibb.co/Csz2CyRy/img.jpg", "https://i.ibb.co/8LBQxYRY/img.jpg", "https://i.ibb.co/tPKk9BLT/img.jpg", "https://i.ibb.co/4gdfJMxn/img.jpg", "https://i.ibb.co/7Nyx2B4r/img.jpg", "https://i.ibb.co/5zLTzzx/img.jpg", "https://i.ibb.co/RVjQdYY/img.jpg", "https://i.ibb.co/Q7zB2SY4/img.jpg", "https://i.ibb.co/prrGQqh2/img.jpg", "https://i.ibb.co/jv3S6QQn/img.jpg", "https://i.ibb.co/j94WJhy2/img.jpg", "https://i.ibb.co/s9pbCKkG/img.jpg", "https://i.ibb.co/TBLRbwxn/img.jpg", "https://i.ibb.co/LXnx4sSJ/img.jpg", "https://i.ibb.co/q3X3s6Gp/img.jpg", "https://i.ibb.co/b5v93ft9/img.jpg", "https://i.ibb.co/tT4zxBKF/img.jpg", "https://i.ibb.co/HDXGNq2J/img.jpg", "https://i.ibb.co/PGZbhjT4/img.jpg", "https://i.ibb.co/1ccDrsm/img.jpg", "https://i.ibb.co/bRG3Qb1w/img.jpg", "https://i.ibb.co/DDHjQ1Dv/img.jpg", "https://i.ibb.co/PG0dtnqG/img.jpg", "https://i.ibb.co/XZjB9Sjg/img.jpg", "https://i.ibb.co/Fk3DsykD/img.jpg", "https://i.ibb.co/1JYjDpJv/img.jpg", "https://i.ibb.co/BKV911g6/img.jpg", "https://i.ibb.co/CKVLjtbH/img.jpg", "https://i.ibb.co/L44wgNn/img.jpg", "https://i.ibb.co/0pLkbLhT/img.jpg", "https://i.ibb.co/k6QJV3B3/img.jpg", "https://i.ibb.co/QFfDNNzD/img.jpg", "https://i.ibb.co/93kjw58b/img.jpg", "https://i.ibb.co/60hgNNDP/img.jpg", "https://i.ibb.co/dwWGB821/img.jpg", "https://i.ibb.co/R49bY3RX/img.jpg", "https://i.ibb.co/Pv9xW9XY/img.jpg", "https://i.ibb.co/3ytHMTD4/img.jpg", "https://i.ibb.co/N2Wv7Yxn/img.jpg", "https://i.ibb.co/xK3fBK51/img.jpg", "https://i.ibb.co/CppyhF66/img.jpg", "https://i.ibb.co/N2My63k7/img.jpg", "https://i.ibb.co/DHfJDN1V/img.jpg", "https://i.ibb.co/BV2dPxD6/img.jpg", "https://i.ibb.co/V0jvFW0h/img.jpg", "https://i.ibb.co/LXtY8khW/img.jpg", "https://i.ibb.co/21rmLFcs/img.jpg", "https://i.ibb.co/Sw6xq1MQ/img.jpg", "https://i.ibb.co/Q3M0bcjH/img.jpg", "https://i.ibb.co/fVjxvnng/img.jpg", "https://i.ibb.co/VWYX4Zkz/img.jpg", "https://i.ibb.co/fzwRbf5M/img.jpg", "https://i.ibb.co/tpZ97XNc/img.jpg", "https://i.ibb.co/mVPnYJC2/img.jpg", "https://i.ibb.co/HsYj5Y0/img.jpg", "https://i.ibb.co/rjJ63Dx/img.jpg", "https://i.ibb.co/gLTndtvd/img.jpg", "https://i.ibb.co/M5tg60VZ/img.jpg", "https://i.ibb.co/pjNgFD5z/img.jpg", "https://i.ibb.co/846839zM/img.jpg", "https://i.ibb.co/x8Pr75Ng/img.jpg", "https://i.ibb.co/Kch1rt59/img.jpg", "https://i.ibb.co/4ZcK4QhJ/img.jpg", "https://i.ibb.co/gMRQ98Sq/img.jpg", "https://i.ibb.co/fGvDrQ3d/img.jpg", "https://i.ibb.co/G4mYpKT4/img.jpg", "https://i.ibb.co/N6fvz0pL/img.jpg", "https://i.ibb.co/p6Y3XQ8z/img.jpg", "https://i.ibb.co/Z0nBTkX/img.jpg", "https://i.ibb.co/sdVJqM7v/img.jpg", "https://i.ibb.co/N27FBjKV/img.jpg", "https://i.ibb.co/Hp7sgTj8/img.jpg", "https://i.ibb.co/LX7TVK1P/img.jpg", "https://i.ibb.co/v4txXk3y/img.jpg", "https://i.ibb.co/KzK8407n/img.jpg", "https://i.ibb.co/bgsbzhG7/img.jpg", "https://i.ibb.co/fd7h3rk8/img.jpg", "https://i.ibb.co/sd6dX50w/img.jpg", "https://i.ibb.co/gMTt6VQ4/img.jpg", "https://i.ibb.co/PJkZRmJ/img.jpg", "https://i.ibb.co/3YQpfhCS/img.jpg", "https://i.ibb.co/1YKWx1NQ/img.jpg", "https://i.ibb.co/Hwg9GQK/img.jpg", "https://i.ibb.co/bMM0m4c1/img.jpg", "https://i.ibb.co/fVg4Rb1q/img.jpg", "https://i.ibb.co/nMHyM6K4/img.jpg", "https://i.ibb.co/wh2WSHQV/img.jpg"];
+
+        function createSnowTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 64; canvas.height = 64;
+            const ctx = canvas.getContext('2d');
+            const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+            grad.addColorStop(0, 'white'); grad.addColorStop(0.5, 'rgba(255,255,255,0.4)'); grad.addColorStop(1, 'transparent');
+            ctx.fillStyle = grad; ctx.fillRect(0,0,64,64);
+            return new THREE.CanvasTexture(canvas);
+        }
+
+        function createRoundedAlphaMap() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512; canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+            const r = 60;
+            ctx.fillStyle = 'black'; ctx.fillRect(0,0,512,512);
+            ctx.fillStyle = 'white'; ctx.beginPath();
+            ctx.moveTo(r,0); ctx.lineTo(512-r,0); ctx.quadraticCurveTo(512,0,512,r);
+            ctx.lineTo(512,512-r); ctx.quadraticCurveTo(512,512,512-r,512);
+            ctx.lineTo(r,512); ctx.quadraticCurveTo(0,512,0,512-r);
+            ctx.lineTo(0,r); ctx.quadraticCurveTo(0,0,r,0);
+            ctx.fill();
+            return new THREE.CanvasTexture(canvas);
+        }
+
+        function spawnImage(zPos) {
+            if (currentIndex >= baseUrls.length) return;
+            const url = baseUrls[currentIndex++];
+            textureLoader.load(url, (tex) => {
+                const aspect = tex.image.width / tex.image.height;
+                const mat = new THREE.MeshLambertMaterial({ 
+                    map: tex, alphaMap: roundedAlphaMap, transparent: true, side: THREE.DoubleSide, depthWrite: false 
+                });
+                const mesh = new THREE.Mesh(new THREE.PlaneGeometry(5, 5/aspect), mat);
+                mesh.position.set((Math.random() - 0.5) * 70, (Math.random() - 0.5) * 50, zPos);
+                scene.add(mesh);
+                movingImages.push(mesh);
+            });
+        }
+
+        function setupHeartPhase() {
+            const geometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(pCountHeart * 3);
+            const targetPositions = new Float32Array(pCountHeart * 3);
+            const initialPositions = new Float32Array(pCountHeart * 3);
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = 400; canvas.height = 100;
+            ctx.fillStyle = 'white'; ctx.font = 'bold 40px Arial';
+            ctx.textAlign = 'center'; ctx.fillText('Najemi et Amir', 200, 60);
+            const imageData = ctx.getImageData(0, 0, 400, 100).data;
+            const textPoints = [];
+            for (let y = 0; y < 100; y += 2) {
+                for (let x = 0; x < 400; x += 2) {
+                    if (imageData[(y * 400 + x) * 4] > 128) {
+                        textPoints.push({ x: (x - 200) * 0.04, y: (50 - y) * 0.04 });
+                    }
+                }
+            }
+            for (let i = 0; i < pCountHeart; i++) {
+                let tx, ty, tz;
+                if (i < textPoints.length && i < pCountHeart * 0.4) {
+                    tx = textPoints[i].x; ty = textPoints[i].y + 1; tz = 0;
+                } else {
+                    let t = Math.random() * Math.PI * 2;
+                    let x = 16 * Math.pow(Math.sin(t), 3);
+                    let y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+                    let z = (Math.random() - 0.5) * 8; 
+                    let scale = 0.45;
+                    tx = x * scale; ty = y * scale + 1.5; tz = z * 0.2;
+                }
+                targetPositions[i * 3] = tx; targetPositions[i * 3 + 1] = ty; targetPositions[i * 3 + 2] = tz;
+                initialPositions[i * 3] = (Math.random() - 0.5) * 50;
+                initialPositions[i * 3 + 1] = -20 - Math.random() * 10;
+                initialPositions[i * 3 + 2] = (Math.random() - 0.5) * 50;
+                positions[i * 3] = initialPositions[i * 3];
+                positions[i * 3 + 1] = initialPositions[i * 3 + 1];
+                positions[i * 3 + 2] = initialPositions[i * 3 + 2];
+            }
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geometry.setAttribute('targetPos', new THREE.BufferAttribute(targetPositions, 3));
+            geometry.setAttribute('initialPos', new THREE.BufferAttribute(initialPositions, 3));
+            const sprite = new THREE.TextureLoader().load('https://threejs.org/examples/textures/sprites/disc.png');
+            heartParticles = new THREE.Points(geometry, new THREE.PointsMaterial({
+                size: 0.15, color: 0x00ccff, map: sprite, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+            }));
+            scene.add(heartParticles);
+            phase = 2; 
+        }
+
+        scene = new THREE.Scene();
+        scene.fog = new THREE.Fog(0x000000, 20, 350); 
+        camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 0, 20);
+        renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        document.getElementById('site2').appendChild(renderer.domElement);
+        controls = new THREE.OrbitControls(camera, renderer.
